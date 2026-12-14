@@ -1,6 +1,6 @@
 # Bảng đúng/sai của bộ kiểm tra · Day 27
 
-> Đã cập nhật kết quả xác nhận bằng mắt cho cả 4 sequence: **`sequence_01`** (P1), **`sequence_02`** (P2), **`sequence_03`** (P3) và **`sequence_04`** (P4). Chi tiết lượt mở ảnh nằm trong `ket-qua/audit_log.csv` (12 dòng đã ghi trên remote, quỹ nhóm còn dư trong hạn mức 30 lượt).
+> Đã cập nhật kết quả xác nhận bằng mắt cho cả 4 sequence: **`sequence_01`** (P1), **`sequence_02`** (P2), **`sequence_03`** (P3) và **`sequence_04`** (P4). Chi tiết lượt mở ảnh nằm trong `ket-qua/audit_log.csv` (**14/30 lượt**, còn **16 lượt** cho `sequence_05`).
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
@@ -18,7 +18,7 @@
 
 - **`sequence_02` (0 cờ — đã xác nhận sạch bởi P2, `Release` trong `qc6.csv`):** `size_cv = 0.0`, `max_yaw_jump_deg = 0.0`, `speed_ms` xe đỗ 0,41–0,53 m/s, xe chạy 8,64–13,06 m/s, `median_residual_px` 1,4–4,6 px; calib 0,11–0,13° (< 0,5°), chênh xe chạy − xe đỗ ≤ 4,5 px (< `moving_px: 5.0`).
   - **Ngưỡng có quá lỏng không?** Không quá lỏng: ở `seq02`, `moving − static` cao nhất đạt `4,5 px` (ngay dưới ngưỡng `5,0 px` tại frame 1 `cam03` track 7), trong khi lỗi đồng bộ thật ở `seq03 cam05` đạt `9,7 px` (`6,3–13,8 px`). Nếu hạ `moving_px` xuống dưới `4,5 px` sẽ gây cờ sai trên dữ liệu sạch `seq02`.
-  - **Kiểm tra bằng mắt (P2):** đã mở frame 0 (`cam05` và góc nhìn 3D), frame 1 (`cam03`, lượt đối chứng sát ngưỡng) và frame 5 (`cam01`, ghi trong `audit_log.csv`): khung cuboid xanh khớp các khối xe (chỉ lệch nhẹ vài px do nhiễu nhãn tự nhiên, thấp xa ngưỡng `0.5° ≈ 9 px`), hướng hộp đúng, không có hộp phình to → **không có cờ lọt ngưỡng** trong 6 luật. Tại `seq02 cam03 frame 1`, xe đỗ lớn nhất là **3,60 px (`track 2`)**; riêng `track 7` (`8,10 px`, `dy=+7,14`) và `track 9` (`7,34 px`, `dy=-4,94`) lệch dọc ngược dấu do hai hộp đang chồng nhau (`moving − static ≈ 4,5 px`). *(Lưu ý ngoài 6 luật: P2 xác nhận bằng mắt `track 7` và `track 9` chồng lên nhau, trùng phát hiện của P4.)*
+  - **Kiểm tra bằng mắt (P2):** đã mở frame 0 (`cam05` và góc nhìn 3D) và frame 1 (`cam03`, lượt đối chứng sát ngưỡng — đúng 2 lượt của P2 trong `audit_log.csv`): khung cuboid xanh khớp các khối xe (chỉ lệch nhẹ vài px do nhiễu nhãn tự nhiên, thấp xa ngưỡng `0.5° ≈ 9 px`), hướng hộp đúng, không có hộp phình to → **không có cờ lọt ngưỡng** trong 6 luật. Tại `seq02 cam03 frame 1`, xe đỗ lớn nhất là **3,60 px (`track 2`)**; riêng `track 7` (`8,10 px`, `dy=+7,14`) và `track 9` (`7,34 px`, `dy=-4,94`) lệch dọc ngược dấu do hai hộp đang chồng nhau (`moving − static ≈ 4,5 px`). *(Lưu ý ngoài 6 luật: P2 xác nhận bằng mắt `track 7` và `track 9` chồng lên nhau, trùng phát hiện của P4.)*
 - Các ngưỡng đã chỉnh so với mặc định trong `templates/thresholds.yaml` (chi tiết lý do ở `ket-qua/thresholds.yaml`):
   - `moving_px`: `6.0` → `5.0`
   - `moving_speed_ms`: `1.0` → `2.0`
