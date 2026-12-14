@@ -34,7 +34,7 @@
   - **Tách Calibration và Đồng bộ thời gian bằng xe đỗ / xe chạy:**
     - `sequence_01` `cam03` (frame `8–19`): xe đỗ lệch trung vị **`18.7 px`**, xe chạy lệch trung vị **`20.5 px`** (trước frame 8 chỉ `1.4 px` và `2.9 px`; `P1` đối chứng `f7` vs `f10` trên task 51) → cả hai nhóm lệch ngang nhau theo bước nhảy bậc thang → **Lỗi Calibration (`SNS`)**.
     - `sequence_03` `cam05` (frame `0–9`): xe đỗ lệch trung vị **`1.9 px`** (toàn chuỗi `2.1 px`), trong khi xe chạy lệch trung vị **`12.5 px`** (frame `0–4` lên tới `14.6–15.5 px`, giảm dần về cuối chuỗi khi xe ra xa) → chỉ xe chạy lệch → **Lỗi Đồng bộ thời gian (`SNS` / `PRC`)**.
-- **Quỹ lượt mở ảnh đã dùng:** **`14 / 30` lượt** ở chặng T3 (chi tiết trong [ket-qua/audit_log.csv](../../ket-qua/audit_log.csv): `seq01` dùng 4 lượt bởi `P1`, `seq02` dùng 2 lượt bởi `P2`, `seq03` dùng 5 lượt bởi `P3`, `seq04` dùng 3 lượt bởi `P4`; tối đa `2 lượt/track` ≤ 3 và `5 lượt/sequence` ≤ 10), giữ lại **16 lượt dự phòng** cho `sequence_05`.
+- **Quỹ lượt mở ảnh đã dùng:** **`13 / 30` lượt** ở chặng T3 (chi tiết trong [ket-qua/audit_log.csv](../../ket-qua/audit_log.csv): `seq01` dùng 4 lượt bởi `P1`, `seq02` dùng 2 lượt bởi `P2`, `seq03` dùng 4 lượt bởi `P3`, `seq04` dùng 3 lượt bởi `P4`; tối đa `2 lượt/track` ≤ 3 và `4 lượt/sequence` ≤ 10), giữ lại **17 lượt dự phòng** cho `sequence_05`.
 
 ## 3. Kết quả sequence kiểm tra (`sequence_05`)
 
@@ -61,7 +61,7 @@ Tổng hợp quyết định theo **đơn vị nhỏ nhất** có bằng chứng
 | `sequence_04` | `track 5` (`frame 0–19`) | **Rework** | `LBL` | Cuboid dài `l = 9.50 m` vượt trần `6.0 m` (cụm LiDAR thật dài `4.77 m`; `P4` xác nhận trên `cam01 f0`) | Co chiều dài cuboid `track 5` về `~4.77 m` suốt 20 frame. |
 | `sequence_04` | `track 90` (`frame 4–11`) | **Rework** | `LBL` / `MDL` | `0` điểm LiDAR trong hộp suốt 8 frame (`det 2D` cách `149–158 px`; `P4` xác nhận trên `cam01 f4`) | Xóa hoàn toàn track box ma `track 90`; `cam01, cam03, cam05` đạt chuẩn calib/sync (`0.13–0.16°`). |
 | `sequence_04` | `track 8` và `track 10` (`frame 0–19`) | **Hold** | — | Chồng lấn nhìn từ trên `44–97%` (`73%` tại `f4`, `97%` tại `f8`), 2 cụm LiDAR xuyên nhau (`~730` điểm), tốc độ đều `10.3 & 8.4 m/s` | Chờ coach xác nhận chồng lấn có thuộc phạm vi kiểm định không (đặc điểm dữ liệu tổng hợp → Release; lỗi → Rework `LBL`). |
-| `sequence_05` | Cả sequence (`cam01, cam03, cam05`) | **Hold** *(chờ T4)* | `chua_kiem` | Đang chờ `ket-qua/flags_holdout.csv` (chạy 1 lần sau tag `lock-d27`) | Chạy `fusion_checks_l2.py` 1 lần sau `lock-d27` và xác nhận bằng quỹ 16 lượt mở ảnh còn lại trên CVAT. |
+| `sequence_05` | Cả sequence (`cam01, cam03, cam05`) | **Hold** *(chờ T4)* | `chua_kiem` | Đang chờ `ket-qua/flags_holdout.csv` (chạy 1 lần sau tag `lock-d27`) | Chạy `fusion_checks_l2.py` 1 lần sau `lock-d27` và xác nhận bằng quỹ 17 lượt mở ảnh còn lại trên CVAT. |
 
 ## 5. Tổng hợp đóng góp và tuân thủ quy định
 
