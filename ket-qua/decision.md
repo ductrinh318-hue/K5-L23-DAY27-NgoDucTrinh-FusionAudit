@@ -1,7 +1,7 @@
 # Quyết định bàn giao · Day 27
 
 Trưởng QC: P4 (Nguyễn Mạnh Đức). Mỗi dòng khớp một hoặc nhiều dòng trong `ket-qua/qc6.csv`; bằng chứng mở ảnh nằm trong `ket-qua/audit_log.csv`.
-Trạng thái: seq01 (P1), seq02 (P2), seq03 (P3) và seq04 (P4) đã kiểm xong; seq05 đang chờ `flags_holdout.csv` (Hold, `chua_kiem`).
+Trạng thái: cả 5 sequence đã kiểm xong — seq01 (P1), seq02 (P2), seq03 (P3), seq04 (P4), seq05 hold-out (P2, chạy một lần sau tag `lock-d27`, 3/3 cờ đúng).
 Quy tắc nhóm (P1, P3, P4 thống nhất): trong `qc6.csv`, lỗi nhãn của một track làm mọi camera mà track đó hiện lên thành Rework `LBL`; camera không thấy track đó giữ Release nếu calib/đồng bộ đạt. Đơn vị nhỏ nhất (track + đoạn frame) ghi ở cột `condition` và ở bảng dưới.
 
 | Sequence | Đơn vị (camera/track/đoạn) | Quyết định | Con số làm bằng chứng | Điều kiện |
@@ -25,7 +25,11 @@ Quy tắc nhóm (P1, P3, P4 thống nhất): trong `qc6.csv`, lỗi nhãn của 
 | sequence_03 | track 4 và 6, frame 12–19 (hiện trên cả 3 camera) | Rework · `LBL` | `implied_speed` 84 m/s ở frame 11→12 cho cả hai; track 4 nhảy 23,0 → 31,5 m, track 6 nhảy 31,5 → 23,1 m, rồi giữ vị trí tráo đến frame 19 → đổi ID (hai xe đỗ 0,55 và 0,45 m/s) | Đổi lại ID track 4 ↔ 6 cho frame 12–19; mở lại khi seq03 ra 0 cờ `implied_speed` |
 | sequence_03 | cam01, cam03 · calibration và đồng bộ; cam05 · calibration | Release | cam01 0,11–0,12°, cam03 0,12–0,13°, cam05 0,18–0,23° (< 0,5°); cam01, cam03 xe đỗ / xe chạy chênh ≤ 0,9 px | — |
 | sequence_03 | track 1, 3, 5, 7–10 | Release | Không cờ nào với ngưỡng nhóm; không cặp cuboid nào chồng lấn | — |
-| sequence_05 | cả sequence | Hold (chưa kiểm) | Chờ `flags_holdout.csv` | Chạy đúng 1 lần sau tag `lock-d27`, xác nhận cờ bằng phần quỹ lượt còn lại |
+| sequence_05 | cam01 từ frame 12 (frame 12–19) | Rework · `SNS` | `calib_step` 0,75°; trung vị frame 12–19 là 13,0 px = 0,74° (theo frame 0,71–0,83°; frame 0–11: 0,09–0,17°); xe đỗ 13,4 px ≈ xe chạy 12,4 px → lệch như nhau, là calibration, không phải đồng bộ. P2 mở frame 15 cam01: cả xe đỗ lẫn xe chạy lệch cùng hướng ~13 px; frame 11 cam01 còn khớp | Hiệu chỉnh lại cam01 rồi chiếu lại; mở lại khi độ lệch trung vị frame 12–19 dưới 0,5° |
+| sequence_05 | cam01 frame 0–11 | Release | Trung vị 2,3 px = 0,13°; xe đỗ 2,3 px, xe chạy 2,1 px | — |
+| sequence_05 | track 3 và 8, frame 15–19 (hiện trên cả 3 camera) | Rework · `LBL` | `implied_speed` 95 và 91 m/s ở frame 14→15; track 3 (xe đỗ, 18,9 m / −6,0 m) nhảy sang làn xe chạy (y = 1,8 m), track 8 nhảy ngược lại, rồi giữ vị trí tráo đến frame 19 → đổi ID. P2 mở frame 14–15: xác nhận tráo ID | Đổi lại ID track 3 ↔ 8 cho frame 15–19; mở lại khi seq05 ra 0 cờ `implied_speed` |
+| sequence_05 | cam03, cam05 · calibration và đồng bộ | Release | cam03 0,14°, cam05 0,12° (< 0,5°); chênh xe chạy − xe đỗ cam03 −1,2…1,6 px, cam05 −2,7…1,9 px (< 5,0) | — |
+| sequence_05 | track 1, 2, 4–7, 9, 10 | Release | `size_cv` tối đa 0,009, yaw nhảy 0°, mỗi box ít nhất 332 điểm LiDAR, l = 4,25–4,80 m, không cặp cuboid nào chồng lấn | — |
 
 Mã nguyên nhân: `LBL` (người gán nhãn; box ma chấp nhận cả `MDL`), `MDL` (mô hình tiền gán nhãn / box ma), `SNS` (cảm biến/calib; đồng bộ chấp nhận cả `PRC`), `PRC` (quy trình/xử lý dữ liệu; đồng bộ chấp nhận cả `SNS`).
 Hold: ghi rõ cần kiểm gì thêm.

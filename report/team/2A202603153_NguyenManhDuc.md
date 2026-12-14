@@ -16,7 +16,7 @@
 
 ## 3. Bằng chứng
 
-- Các dòng đã ghi / phụ trách trong `ket-qua/`: toàn bộ `ket-qua/qc6.csv` (15 dòng camera × sequence; seq04 đã kiểm, seq01–03 và seq05 Hold `chua_kiem`) và `ket-qua/decision.md`. Ba dòng seq04 trong `ket-qua/audit_log.csv` (track 5, track 90, track 8/10; P3 ghi theo kết quả P4 gửi) và giá trị `checked`/`correct` của 2 cờ seq04 trong `ket-qua/flags_04.csv` (P2 điền).
+- Các dòng đã ghi / phụ trách trong `ket-qua/`: toàn bộ `ket-qua/qc6.csv` (15 dòng camera × sequence, cả 5 sequence đã kiểm: 11 Rework, 4 Release, theo quy tắc nhóm "lỗi nhãn của một track → Rework `LBL` ở mọi camera track đó hiện lên") và `ket-qua/decision.md`. Ba dòng seq04 trong `ket-qua/audit_log.csv` (track 5, track 90, track 8/10; P3 ghi theo kết quả P4 gửi) và giá trị `checked`/`correct` của 2 cờ seq04 trong `ket-qua/flags_04.csv` (P2 điền).
 - Sử dụng AI: Claude chạy script trên số liệu nhãn, LiDAR, calibration và mã nguồn (độ lệch theo camera, số điểm trong box, chồng lấn nhìn từ trên), đóng gói task CVAT seq04 và soạn nháp `qc6.csv`, `decision.md` và báo cáo này. Claude không xem ảnh camera; mọi kết luận về ảnh do tôi tự mở trên CVAT. Tôi kiểm lại bằng cách xem trực tiếp 2 cờ seq04 trên CVAT và đối chiếu số trong `decision.md` với `track_health_04.csv` và `flags_04.csv`.
 
 ## 4. Exit ticket (3 câu)
