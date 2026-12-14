@@ -1,0 +1,13 @@
+# Day 27 · ngưỡng của nhóm (P1 Ngọ Đức Trinh). Mỗi lý do lấy từ track_health_01..04.csv (41 track, 4 sequence × 3 camera × 20 frame).
+calib_deg: 0.5          # tiêu chí lô, không đổi. Các camera sạch: độ lệch trung vị mỗi frame 0,03–0,38°; seq01 cam03 từ frame 8 là 1,03–1,16° (~19 px)
+calib_min_frames: 3     # lý do: không frame sạch nào vượt 0,5° (cao nhất 0,38°, seq03 cam05), bước nhảy thật seq01 cam03 kéo dài 12 frame (8–19); 3 frame (0,3 s) đủ loại nhiễu một frame mà vẫn bắt lỗi bắt đầu muộn tới frame 17
+moving_px: 5.0          # lý do: chênh lệch xe chạy − xe đỗ ở 11 camera×sequence sạch nằm trong −4,4…+4,5 px (220 frame) và chưa lần nào > 3,7 px ba frame liền; seq03 cam05 frame 0–9 là 6,3–13,8 px, frame 11 còn 5,8 px; đặt 5,0 (trên cực đại sạch 4,5) để không bỏ sót lệch đồng bộ nhẹ hơn
+moving_speed_ms: 2.0    # lý do: tốc độ trung vị 24 track đỗ là 0,36–0,75 m/s (nhiễu nhãn ~5 cm/frame, bước lớn nhất 1,5 m/s), 16 track chạy là 6,77–13,36 m/s; 2,0 nằm trong khoảng trống, cách xa cả hai nhóm
+size_cv: 0.05           # lý do: 38/41 track size_cv = 0; seq01 track 3 lệch 25% so với 3 frame đầu từ frame 10 (size_cv 0,111); seq03 track 4 và 6 chỉ lệch 4,2–4,4% từ frame 12, trùng lúc nhảy 84 m/s nên là đổi ID, để implied_speed bắt; ngưỡng lệch 2×0,05 = 10% nằm giữa 4,4% và 25%
+yaw_jump_deg: 120       # lý do: 40/41 track có max_yaw_jump_deg = 0,0; chỉ seq03 track 2 nhảy 180,0°; xe thật ở 10 Hz đổi hướng vài độ mỗi frame, nên 120° tách hẳn lật hướng mà không bắt xe rẽ
+v_max_car_ms: 30        # lý do: tốc độ giữa hai frame liền nhau của track thật tối đa 14,1 m/s (seq01 track 10), seq03 track 4 và 6 nhảy 84,4–84,5 m/s ở frame 12; 30 m/s (108 km/h) gấp đôi cực đại thật, vẫn thấp xa đổi ID
+no_support_frames: 2    # lý do: 800 lượt track×frame thật có ít nhất 336 điểm LiDAR trong box, chưa frame nào dưới min_points 10; seq04 track 90 có 0 điểm ở cả 8 frame (4–11) và không khớp detection 2D nào; hạ 3 → 2 để bắt cả box ma ngắn hơn
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
