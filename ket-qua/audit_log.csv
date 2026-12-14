@@ -1,0 +1,13 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_01,10,2,cam03,P1,"calib_step cam03 f8-19 (1,10 deg); script: xe do track 2 lech 17,7 px, xe chay track 7 lech 20,5 px","task 51: hop track 2 (xe do) va hop track 7 (xe chay) deu lech sang phai so voi than xe, cung huong, cung co (script 17,7 va 20,5 px); xe do cung lech nen la calibration, khong phai dong bo"
+sequence_01,7,2,cam03,P1,"moc truoc buoc nhay calib_step: script track 2 lech 0,8 px, track 7 lech 3,0 px","task 51: hop om khit than xe; xac nhan cam03 chua lech o f7, lech bat dau trong khoang f8"
+sequence_01,12,3,cam01,P1,"size_drift track 3 tu f10: l 4,35 -> 5,44 m (+25% so voi 3 frame dau)","task 51: hop dai hon than xe, du ra phia sau; co dung (size drift, LBL)"
+sequence_01,9,3,cam01,P1,"moc truoc size_drift track 3 (l 4,35 m)","task 51: hop vua than xe; xac nhan kich thuoc doi tu f10"
+sequence_02,5,8,cam01,P2,"kiểm mẫu ngẫu nhiên sequence_02 (0 cờ) để soát ngưỡng có quá lỏng không","cả xe chạy track 8 (~1.5 px) và dãy xe đỗ track 4-6 (~0.3-1.6 px) đều ôm khít thân xe và cụm điểm LiDAR -> sequence sạch"
+sequence_03,3,8,cam05,P3,"xác nhận cờ moving_only cam05 frame 0-9 trên xe đang chạy","cuboid xe chạy track 8 trượt khỏi thân xe ~16.3 px theo phương chuyển động trên cam05"
+sequence_03,3,4,cam05,P3,"đối chứng xe đỗ track 4 cùng frame 3 cam05 để tách đồng bộ khỏi calib","xe đỗ track 4 vẫn khớp thân xe (~1.7 px) trong khi các xe chạy track 7-10 lệch 8.4-92.3 px -> xác nhận lệch đồng bộ thời gian cam05"
+sequence_03,7,2,cam03,P3,"xác nhận cờ yaw_flip track 2 nhảy góc hướng 180 độ đoạn frame 6-9","hướng mũi cuboid 3D của track 2 bị lật ngược 180 độ (yaw = 0 rad thay vì -pi) so với đầu xe trên cam03 rồi lật lại ở frame 10"
+sequence_03,11,4,cam01,P3,"ghi nhận vị trí hai xe track 4 và track 6 ngay trước bước nhảy implied_speed 84 m/s","frame 11 trên cam01: track 4 ôm xe ở x=23.03 m (dài 4.42 m) còn track 6 ôm xe phía trước ở x=31.54 m (dài 4.48 m)"
+sequence_03,12,6,cam01,P3,"xác nhận hai cờ implied_speed 84 m/s của track 4 và track 6 ở frame 11->12","frame 12 trên cam01: track 4 và track 6 tráo ID cho nhau giữa hai xe cách nhau 8.45 m -> xác nhận lỗi đổi ID (ID swap)"
+sequence_04,5,5,cam05,P4,"xác nhận cờ size_plausible track 5 có chiều dài l=9.50 m suốt frame 0-19","cuboid track 5 bị kéo dài 9.50 m thừa khoảng trống lớn trước sau dù cụm LiDAR và thân xe con thật chỉ dài ~4.77 m"
+sequence_04,6,90,cam05,P4,"xác nhận cờ no_support track 90 (< 10 điểm LiDAR) đoạn frame 4-11","cuboid track 90 chiếu lên vùng giữa ảnh cam05 (x~759..905) nhưng hoàn toàn trống 0 điểm LiDAR và không có xe thật -> xác nhận box ma (ghost)"
