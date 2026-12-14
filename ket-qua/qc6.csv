@@ -1,0 +1,16 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,khong,1,0,LBL,Rework,"Chỉ sửa kích thước cuboid track 3 đoạn frame 10–19 về 4,35×1,92×1,54 m (đang dài 5,44 m, +25%); calib/sync cam01 sạch (0,13°), Release phần còn lại. Mở lại khi chạy lại size_drift trên seq01 không còn cờ"
+sequence_01,cam03,8,khong,1,0,SNS,Rework,"cam03 từ frame 8: hiệu chỉnh lại calibration (lệch 1,09°, 19,0 px > 0,5°; xe đỗ 18,7 px ≈ xe chạy 20,5 px); chiếu lại, mở lại khi độ lệch trung vị frame 8–19 < 0,5°; frame 0–7 dùng được (0,12°)"
+sequence_01,cam05,,khong,1,0,LBL,Rework,"Chỉ sửa kích thước cuboid track 3 đoạn frame 10–19 về 4,35×1,92×1,54 m (đang dài 5,44 m, +25%); calib/sync cam05 sạch (0,14°), Release phần còn lại. Mở lại khi chạy lại size_drift trên seq01 không còn cờ"
+sequence_02,cam01,,khong,0,0,,Release,"0 cờ với ngưỡng nhóm; cam01 0,11°, chênh xe chạy − xe đỗ −0,8…2,3 px (< 0,5° và < 5 px); size_cv 0, yaw nhảy 0°, box ít nhất 336 điểm LiDAR"
+sequence_02,cam03,,khong,0,0,,Release,"0 cờ với ngưỡng nhóm; cam03 0,13°, chênh −1,9…4,5 px (< 0,5° và < 5 px); size_cv 0, yaw nhảy 0°, box ít nhất 336 điểm LiDAR"
+sequence_02,cam05,,khong,0,0,,Release,"0 cờ với ngưỡng nhóm; cam05 0,13°, chênh −1,7…4,3 px (< 0,5° và < 5 px); size_cv 0, yaw nhảy 0°, box ít nhất 336 điểm LiDAR"
+sequence_03,cam01,,khong,3,0,LBL,Rework,"Chỉ track 2 frame 6–9: lật yaw lại 180° (đang 0°, các frame khác −180°, xe đỗ 0,48 m/s); track 4 ↔ 6 frame 12–19: đổi lại ID (hai track tráo vị trí 23,0 ↔ 31,5 m, nhảy 84 m/s ở frame 11→12). Calib/sync cam01 sạch (0,11–0,12°), Release phần còn lại. Mở lại khi chạy lại seq03 không còn cờ yaw_flip và implied_speed"
+sequence_03,cam03,,khong,3,0,LBL,Rework,"Chỉ track 2 frame 6–9: lật yaw lại 180° (đang 0°, các frame khác −180°, xe đỗ 0,48 m/s); track 4 ↔ 6 frame 12–19: đổi lại ID (hai track tráo vị trí 23,0 ↔ 31,5 m, nhảy 84 m/s ở frame 11→12). Calib/sync cam03 sạch (0,12–0,13°), Release phần còn lại. Mở lại khi chạy lại seq03 không còn cờ yaw_flip và implied_speed"
+sequence_03,cam05,,co,3,0,SNS,Rework,"cam05 frame 0–9: lệch đồng bộ (xe đỗ 1,9 px, xe chạy 12,5 px; chênh 6,3–13,8 px > 5,0); hiệu chỉnh timestamp cam05, mở lại khi chênh xe chạy − xe đỗ < 5 px mọi frame (frame 10–11 còn 4,1 và 5,8 px, kiểm lại cùng lúc). Thêm track 4 ↔ 6 frame 12–19 đổi lại ID (LBL); track 2 không hiện trên cam05"
+sequence_04,cam01,,khong,2,0,LBL,Rework,"Chỉ sửa 2 track: track 5 frame 0–19 đưa l từ 9,50 m về ~4,77 m (độ dài điểm LiDAR); track 90 frame 4–11 xóa (0 điểm LiDAR). Calib/đồng bộ camera này đạt. Mở lại khi chạy lại seq04 ra 0 cờ size_plausible và no_support"
+sequence_04,cam03,,khong,0,0,,Release,
+sequence_04,cam05,,khong,2,0,LBL,Rework,"Chỉ sửa 2 track: track 5 frame 0–19 đưa l từ 9,50 m về ~4,77 m (độ dài điểm LiDAR); track 90 frame 4–11 xóa (0 điểm LiDAR). Calib/đồng bộ camera này đạt. Mở lại khi chạy lại seq04 ra 0 cờ size_plausible và no_support"
+sequence_05,cam01,,chua_kiem,,,,Hold,Chờ flags_holdout.csv (chạy đúng 1 lần sau tag lock-d27) và lượt mở ảnh xác nhận cờ
+sequence_05,cam03,,chua_kiem,,,,Hold,Chờ flags_holdout.csv (chạy đúng 1 lần sau tag lock-d27) và lượt mở ảnh xác nhận cờ
+sequence_05,cam05,,chua_kiem,,,,Hold,Chờ flags_holdout.csv (chạy đúng 1 lần sau tag lock-d27) và lượt mở ảnh xác nhận cờ
