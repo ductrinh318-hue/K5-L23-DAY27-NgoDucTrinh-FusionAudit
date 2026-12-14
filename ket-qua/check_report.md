@@ -1,16 +1,16 @@
 # Bảng đúng/sai của bộ kiểm tra · Day 27
 
-> Đã cập nhật kết quả xác nhận bằng mắt cho cả 4 sequence: **`sequence_01`** (P1), **`sequence_02`** (P2), **`sequence_03`** (P3) và **`sequence_04`** (P4). Chi tiết lượt mở ảnh nằm trong `ket-qua/audit_log.csv` (**14/30 lượt**, còn **16 lượt** cho `sequence_05`).
+> Đã cập nhật kết quả xác nhận bằng mắt cho cả 4 sequence: **`sequence_01`** (P1), **`sequence_02`** (P2), **`sequence_03`** (P3) và **`sequence_04`** (P4). Chi tiết lượt mở ảnh nằm trong `ket-qua/audit_log.csv` (**16/30 lượt** gồm 3 lượt `sequence_05`, còn **14 lượt**).
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
 | calib_step | sequence_01 | 1 | 1 | 1 | 0 | 1/1 | `cam03`, frame 8–19, `1.10 deg` (~19 px); P1 đã xác nhận `yes/yes` |
 | moving_only | sequence_03 | 1 | 1 | 1 | 0 | 1/1 | `cam05`, frame 0–9, `moving-static 9.7 px`; P3 xem frame 3 `cam05`: xe chạy `track 8` lệch ~16,3 px, xe đỗ `track 4` khớp (~1,7 px) (`yes/yes`) |
-| size_plausible | sequence_04 | 1 | 1 | 1 | 0 | 1/1 | track 5, frame 0–19, `l=9.50 w=1.77 h=1.50`; P4 xem frame 0 `cam01` / frame 5 `cam05`: box dài ~gấp đôi khối xe, điểm LiDAR chỉ phủ 4,77 m (`yes/yes`) |
+| size_plausible | sequence_04 | 1 | 1 | 1 | 0 | 1/1 | track 5, frame 0–19, `l=9.50 w=1.77 h=1.50`; P4 xem frame 0 `cam01`: box dài ~gấp đôi khối xe, điểm LiDAR chỉ phủ 4,77 m (`yes/yes`) |
 | size_drift | sequence_01 | 1 | 1 | 1 | 0 | 1/1 | track 3, frame 10–19, `25% vs first frames`; P1 đã xác nhận `yes/yes` |
 | yaw_flip | sequence_03 | 1 | 1 | 1 | 0 | 1/1 | track 2, frame 6–9, `heading jump > threshold` (180°); P3 xem frame 7 `cam03`: hướng mũi cuboid lật 180° (`yes/yes`) |
 | implied_speed | sequence_03 | 2 | 2 | 2 | 0 | 2/2 | track 4 & track 6, frame 11–12, `84 m/s`; P3 xem frame 11–12 `cam01`: tráo ID giữa 2 xe cách nhau 8,45 m (`yes/yes`) |
-| no_support | sequence_04 | 1 | 1 | 1 | 0 | 1/1 | track 90, frame 4–11, `< 10 pts` (0 điểm LiDAR cả 8 frame); P4 xem frame 4 `cam01` / frame 6 `cam05`: không có xe dưới box → box ma (`yes/yes`) |
+| no_support | sequence_04 | 1 | 1 | 1 | 0 | 1/1 | track 90, frame 4–11, `< 10 pts` (0 điểm LiDAR cả 8 frame); P4 xem frame 4 `cam01`: không có xe dưới box → box ma (`yes/yes`) |
 
 **Tổng hợp precision toàn bộ 4 sequence:** **8/8** cờ báo đều đúng (`0` cờ sai).
 

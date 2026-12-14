@@ -29,7 +29,7 @@
     - `size_plausible`: `sequence_04` `track 5` frame `0–19` (`l=9.50 w=1.77 h=1.50`, xe thật dài `~4.77 m`), xác nhận đúng (`1/1`).
     - `size_drift` / `yaw_flip`: `sequence_01` `track 3` frame `10–19` (`+25%` chiều dài từ `4.35 m` lên `5.44 m`) và `sequence_03` `track 2` frame `6–9` (lật hướng `180°`), xác nhận đúng (`2/2`).
     - `implied_speed`: `sequence_03` `track 4` và `track 6` tại `frame 11–12` (`84 m/s`, tráo ID hai xe cách nhau `8.45 m`), xác nhận đúng (`2/2`).
-    - `no_support`: `sequence_04` `track 90` frame `4–11` (`0` điểm LiDAR, không có xe thật trên ảnh `cam05`), xác nhận đúng (`1/1`).
+    - `no_support`: `sequence_04` `track 90` frame `4–11` (`0` điểm LiDAR, không có xe thật trên ảnh `cam01`), xác nhận đúng (`1/1`).
   - **Sequence sạch (`sequence_02`):** Báo `0` cờ. `P2` mở kiểm chứng 2 lượt (`frame 0 cam05` và `frame 1 cam03 track 7`): trên `cam03 frame 1`, xe đỗ `track 2–6` lệch `0.62–3.81 px` (trung vị `1.13 px`), xe chạy không chồng `track 8, 10` lệch `2.96–3.89 px`; riêng cặp `track 7` (`8.10 px`, `dy = +7.14`) và `track 9` (`7.34 px`, `dy = -4.94`) lệch dọc ngược dấu do hai hộp chồng lấn lên nhau — giải thích vì sao `moving - static` từng chạm `4.5 px` (sát ngưỡng `5.0 px`) mà hoàn toàn không có lỗi calibration hay đồng bộ.
   - **Tách Calibration và Đồng bộ thời gian bằng xe đỗ / xe chạy:**
     - `sequence_01` `cam03` (frame `8–19`): xe đỗ lệch trung vị **`18.7 px`**, xe chạy lệch trung vị **`20.5 px`** (trước frame 8 chỉ `1.4 px` và `2.9 px`; `P1` đối chứng `f7` vs `f10` trên task 51) → cả hai nhóm lệch ngang nhau theo bước nhảy bậc thang → **Lỗi Calibration (`SNS`)**.
