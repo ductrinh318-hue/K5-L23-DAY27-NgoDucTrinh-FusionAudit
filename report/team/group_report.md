@@ -34,20 +34,19 @@
   - **Tách Calibration và Đồng bộ thời gian bằng xe đỗ / xe chạy:**
     - `sequence_01` `cam03` (frame `8–19`): xe đỗ lệch trung vị **`18.7 px`**, xe chạy lệch trung vị **`20.5 px`** (trước frame 8 chỉ `1.4 px` và `2.9 px`; `P1` đối chứng `f7` vs `f10` trên task 51) → cả hai nhóm lệch ngang nhau theo bước nhảy bậc thang → **Lỗi Calibration (`SNS`)**.
     - `sequence_03` `cam05` (frame `0–9`): xe đỗ lệch trung vị **`1.9 px`** (toàn chuỗi `2.1 px`), trong khi xe chạy lệch trung vị **`12.5 px`** (frame `0–4` lên tới `14.6–15.5 px`, giảm dần về cuối chuỗi khi xe ra xa) → chỉ xe chạy lệch → **Lỗi Đồng bộ thời gian (`SNS` / `PRC`)**.
-- **Quỹ lượt mở ảnh đã dùng:** **`13 / 30` lượt** ở chặng T3 (chi tiết trong [ket-qua/audit_log.csv](../../ket-qua/audit_log.csv): `seq01` dùng 4 lượt bởi `P1`, `seq02` dùng 2 lượt bởi `P2`, `seq03` dùng 4 lượt bởi `P3`, `seq04` dùng 3 lượt bởi `P4`; tối đa `2 lượt/track` ≤ 3 và `4 lượt/sequence` ≤ 10), giữ lại **17 lượt dự phòng** cho `sequence_05`.
+- **Quỹ lượt mở ảnh đã dùng:** **`16 / 30` lượt** cho toàn bộ 5 sequence (chi tiết trong [ket-qua/audit_log.csv](../../ket-qua/audit_log.csv): T3 dùng `13` lượt gồm `seq01` 4 lượt bởi `P1`, `seq02` 2 lượt bởi `P2`, `seq03` 4 lượt bởi `P3`, `seq04` 3 lượt bởi `P4`; T4 dùng thêm `3` lượt trên `seq05` bởi `P2`; tối đa `2 lượt/track` ≤ 3 và `4 lượt/sequence` ≤ 10), còn dư **14 lượt** trong quỹ 30.
 
 ## 3. Kết quả sequence kiểm tra (`sequence_05`)
 
-Tóm tắt cờ phát hiện trong [ket-qua/flags_holdout.csv](../../ket-qua/flags_holdout.csv) từ lần chạy duy nhất bằng ngưỡng đã khóa tại tag `lock-d27`:
+Tóm tắt cờ phát hiện trong [ket-qua/flags_holdout.csv](../../ket-qua/flags_holdout.csv) từ lần chạy duy nhất bằng ngưỡng đã khóa tại tag `lock-d27` và đã được `P2` xác nhận trực tiếp trên CVAT (`task 70`, **precision hold-out = `3/3`**, tổng toàn bộ 5 sequence = **`11/11`**, `0` cờ sai):
 
-| Luật báo | Loại | Camera / Track | Khoảng frame | Giá trị đo | Trạng thái xác nhận CVAT |
+| Luật báo | Loại | Camera / Track | Khoảng frame | Giá trị đo | Kết quả xác nhận CVAT (`P2`, `task 70`) |
 | --- | --- | --- | ---: | --- | --- |
-| `calib_step` | `calib` | `cam01` | `12–19` | `0.75 deg` (~13.1 px) | Chờ mở ảnh đối chứng xe đỗ/xe chạy trên CVAT (`checked` trống) |
-| `implied_speed` | `label` | `track 3` | `14–15` | `95 m/s` | Chờ mở ảnh frame 14–15 trên CVAT (nhảy đồng thời với `track 8`, nghi đổi ID) |
-| `implied_speed` | `label` | `track 8` | `14–15` | `91 m/s` | Chờ mở ảnh frame 14–15 trên CVAT (nhảy đồng thời với `track 3`, nghi đổi ID) |
+| `calib_step` | `calib` | `cam01` | `12–19` | `0.75 deg` (~13 px) | **`yes / yes`** — `f11` các xe khớp hộp (khung to cắt mép dưới trái là xe sát góc camera, không phải box ma); `f15` cả xe đỗ lẫn xe chạy lệch cùng hướng sang trái ~13 px → **Calibration (`SNS`)**. |
+| `implied_speed` | `label` | `track 3` | `14–15` | `95 m/s` | **`yes / yes`** — Đối chiếu `f14→f15`: `track 3` và `track 8` tráo ID cho nhau → **ID swap (`LBL`)**. |
+| `implied_speed` | `label` | `track 8` | `14–15` | `91 m/s` | **`yes / yes`** — Đối chiếu `f14→f15`: `track 8` và `track 3` tráo ID cho nhau → **ID swap (`LBL`)**. |
 
-- **Đánh giá bộ ngưỡng khóa (`lock-d27`) trên tập kiểm tra độc lập:** Bộ kiểm tra chạy đúng một lần sau tag `lock-d27` đã phát hiện tập trung **3 cờ rõ rệt** (`cam01` lệch `0.75° > 0.5°` trong 8 frame cuối, và cặp `track 3 & 8` cùng nhảy vận tốc `91–95 m/s > 30 m/s` tại cùng bước `frame 14→15`), không phát sinh nhiễu tràn lan trên `cam03`, `cam05` hay các track khác.
-- **Kế hoạch xác nhận bằng quỹ mở ảnh còn lại (`17 / 30` lượt, trần `sequence_05` tối đa `10` lượt):** Dự kiến chỉ cần **3–4 lượt** trên CVAT (mở `cam01` tại `frame 11` & `frame 14` để kiểm bước nhảy `calib_step` trước/sau frame 12 và so xe đỗ/xe chạy; mở camera nhìn thấy `track 3 & 8` tại `frame 14` & `frame 15` để xác nhận đổi ID). Trước khi có xác nhận bằng mắt, toàn bộ `sequence_05` giữ nguyên trạng thái `Hold` (`sync_signature=chua_kiem`) theo đúng quy định trung thực tại `CHECKPOINTS.md`.
+- **Đánh giá bộ ngưỡng khóa (`lock-d27`) trên tập kiểm tra độc lập:** Bộ kiểm tra chạy đúng một lần sau tag `lock-d27` đạt precision **`3/3`** trên `sequence_05` (bắt trọn lỗi calibration nhẹ `0.75°` ở `cam01` từ `frame 12` và cặp đổi ID `track 3 ↔ track 8` ở `frame 14→15`), không sinh cờ sai trên `cam03`, `cam05` hay các track còn lại. Toàn bộ 3 lượt xác nhận (`f15 cam01`, `f11 cam01`, `f14 cam01`) đã được ghi vào `ket-qua/audit_log.csv` (dòng 15–17).
 
 ## 4. Quyết định bàn giao và điều kiện
 
@@ -67,7 +66,8 @@ Tổng hợp quyết định theo **đơn vị nhỏ nhất** có bằng chứng
 | `sequence_04` | `track 5` (`frame 0–19`) | **Rework** | `LBL` | Cuboid dài `l = 9.50 m` vượt trần `6.0 m` (cụm LiDAR thật dài `4.77 m`; `P4` xác nhận trên `cam01 f0`) | Co chiều dài cuboid `track 5` về `~4.77 m` suốt 20 frame. |
 | `sequence_04` | `track 90` (`frame 4–11`) | **Rework** | `LBL` / `MDL` | `0` điểm LiDAR trong hộp suốt 8 frame (`det 2D` cách `149–158 px`; `P4` xác nhận trên `cam01 f4`) | Xóa hoàn toàn track box ma `track 90`; `cam01, cam03, cam05` đạt chuẩn calib/sync (`0.13–0.16°`). |
 | `sequence_04` | `track 8` và `track 10` (`frame 0–19`) | **Hold** | — | Chồng lấn nhìn từ trên `44–97%` (`73%` tại `f4`, `97%` tại `f8`), 2 cụm LiDAR xuyên nhau (`~730` điểm), tốc độ đều `10.3 & 8.4 m/s` | Chờ coach xác nhận chồng lấn có thuộc phạm vi kiểm định không (đặc điểm dữ liệu tổng hợp → Release; lỗi → Rework `LBL`). |
-| `sequence_05` | `cam01` (`f12–19`), `track 3 & 8` (`f14–15`) & phần còn lại | **Hold** *(chờ mở CVAT)* | `chua_kiem` | `flags_holdout.csv` báo 3 cờ: `cam01` `0.75°` (`f12–19`), `track 3` `95 m/s` & `track 8` `91 m/s` (`f14–15`) | Dùng 3–4 lượt trong quỹ 17 lượt còn lại xác nhận trên CVAT để tách `Rework` (`cam01 f12–19`, `t3↔t8`) và `Release` (`cam03, cam05`). |
+| `sequence_05` | `cam01` từ `frame 12–19` | **Rework** | `SNS` | `calib_step = 0.75°` (~13 px); `P2` xác nhận `f11` khớp hộp, `f15` cả xe đỗ & xe chạy đều lệch sang trái ~13 px | Hiệu chuẩn lại ngoại tham số `cam01` từ frame 12 sao cho độ lệch trung vị `< 0.5°` (`< 9 px`); `cam01 f0–11` đạt chuẩn. |
+| `sequence_05` | `track 3` và `track 8` từ `frame 15–19` | **Rework** | `LBL` | `implied_speed` `95 m/s` & `91 m/s` tại `f14→15`; `P2` xác nhận trên CVAT (`task 70`) hai xe tráo ID cho nhau | Hoán đổi lại `track_id` giữa `track 3` và `track 8` từ frame 15 đến frame 19; `cam03, cam05` đạt chuẩn calib/sync và `Release` sau khi sửa ID. |
 
 ## 5. Tổng hợp đóng góp và tuân thủ quy định
 
