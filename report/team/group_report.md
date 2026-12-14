@@ -38,10 +38,16 @@
 
 ## 3. Kết quả sequence kiểm tra (`sequence_05`)
 
-Tóm tắt cờ phát hiện trong `ket-qua/flags_holdout.csv` sau tag `lock-d27`:
+Tóm tắt cờ phát hiện trong [ket-qua/flags_holdout.csv](../../ket-qua/flags_holdout.csv) từ lần chạy duy nhất bằng ngưỡng đã khóa tại tag `lock-d27`:
 
-- Bộ ngưỡng tại `ket-qua/thresholds.yaml` được khóa bất biến bằng tag `lock-d27` trước khi giải nén và chạy đúng một lần lệnh `fusion_checks_l2.py` trên `data/sequence_05` để xuất `ket-qua/flags_holdout.csv`.
-- Khi `sequence_05` chưa mở hoặc phần camera×sequence chưa kiểm kịp trong khung giờ khóa bài, nhóm ghi nhận trung thực trạng thái `chua_kiem` và xếp quyết định `Hold` kèm điều kiện kiểm tra bổ sung theo đúng hướng dẫn tại `CHECKPOINTS.md`; ngay khi có `ket-qua/flags_holdout.csv`, số liệu cờ xác nhận được cập nhật đồng bộ với `ket-qua/audit_log.csv` và `ket-qua/qc6.csv`.
+| Luật báo | Loại | Camera / Track | Khoảng frame | Giá trị đo | Trạng thái xác nhận CVAT |
+| --- | --- | --- | ---: | --- | --- |
+| `calib_step` | `calib` | `cam01` | `12–19` | `0.75 deg` (~13.1 px) | Chờ mở ảnh đối chứng xe đỗ/xe chạy trên CVAT (`checked` trống) |
+| `implied_speed` | `label` | `track 3` | `14–15` | `95 m/s` | Chờ mở ảnh frame 14–15 trên CVAT (nhảy đồng thời với `track 8`, nghi đổi ID) |
+| `implied_speed` | `label` | `track 8` | `14–15` | `91 m/s` | Chờ mở ảnh frame 14–15 trên CVAT (nhảy đồng thời với `track 3`, nghi đổi ID) |
+
+- **Đánh giá bộ ngưỡng khóa (`lock-d27`) trên tập kiểm tra độc lập:** Bộ kiểm tra chạy đúng một lần sau tag `lock-d27` đã phát hiện tập trung **3 cờ rõ rệt** (`cam01` lệch `0.75° > 0.5°` trong 8 frame cuối, và cặp `track 3 & 8` cùng nhảy vận tốc `91–95 m/s > 30 m/s` tại cùng bước `frame 14→15`), không phát sinh nhiễu tràn lan trên `cam03`, `cam05` hay các track khác.
+- **Kế hoạch xác nhận bằng quỹ mở ảnh còn lại (`17 / 30` lượt, trần `sequence_05` tối đa `10` lượt):** Dự kiến chỉ cần **3–4 lượt** trên CVAT (mở `cam01` tại `frame 11` & `frame 14` để kiểm bước nhảy `calib_step` trước/sau frame 12 và so xe đỗ/xe chạy; mở camera nhìn thấy `track 3 & 8` tại `frame 14` & `frame 15` để xác nhận đổi ID). Trước khi có xác nhận bằng mắt, toàn bộ `sequence_05` giữ nguyên trạng thái `Hold` (`sync_signature=chua_kiem`) theo đúng quy định trung thực tại `CHECKPOINTS.md`.
 
 ## 4. Quyết định bàn giao và điều kiện
 
@@ -61,7 +67,7 @@ Tổng hợp quyết định theo **đơn vị nhỏ nhất** có bằng chứng
 | `sequence_04` | `track 5` (`frame 0–19`) | **Rework** | `LBL` | Cuboid dài `l = 9.50 m` vượt trần `6.0 m` (cụm LiDAR thật dài `4.77 m`; `P4` xác nhận trên `cam01 f0`) | Co chiều dài cuboid `track 5` về `~4.77 m` suốt 20 frame. |
 | `sequence_04` | `track 90` (`frame 4–11`) | **Rework** | `LBL` / `MDL` | `0` điểm LiDAR trong hộp suốt 8 frame (`det 2D` cách `149–158 px`; `P4` xác nhận trên `cam01 f4`) | Xóa hoàn toàn track box ma `track 90`; `cam01, cam03, cam05` đạt chuẩn calib/sync (`0.13–0.16°`). |
 | `sequence_04` | `track 8` và `track 10` (`frame 0–19`) | **Hold** | — | Chồng lấn nhìn từ trên `44–97%` (`73%` tại `f4`, `97%` tại `f8`), 2 cụm LiDAR xuyên nhau (`~730` điểm), tốc độ đều `10.3 & 8.4 m/s` | Chờ coach xác nhận chồng lấn có thuộc phạm vi kiểm định không (đặc điểm dữ liệu tổng hợp → Release; lỗi → Rework `LBL`). |
-| `sequence_05` | Cả sequence (`cam01, cam03, cam05`) | **Hold** *(chờ T4)* | `chua_kiem` | Đang chờ `ket-qua/flags_holdout.csv` (chạy 1 lần sau tag `lock-d27`) | Chạy `fusion_checks_l2.py` 1 lần sau `lock-d27` và xác nhận bằng quỹ 17 lượt mở ảnh còn lại trên CVAT. |
+| `sequence_05` | `cam01` (`f12–19`), `track 3 & 8` (`f14–15`) & phần còn lại | **Hold** *(chờ mở CVAT)* | `chua_kiem` | `flags_holdout.csv` báo 3 cờ: `cam01` `0.75°` (`f12–19`), `track 3` `95 m/s` & `track 8` `91 m/s` (`f14–15`) | Dùng 3–4 lượt trong quỹ 17 lượt còn lại xác nhận trên CVAT để tách `Rework` (`cam01 f12–19`, `t3↔t8`) và `Release` (`cam03, cam05`). |
 
 ## 5. Tổng hợp đóng góp và tuân thủ quy định
 
